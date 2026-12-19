@@ -1,0 +1,73 @@
+manifest_version: 2
+name: roadmap
+version: 0.1.0
+description: "Roadmap, intent graph, sprint, and project canvas management for any Datacore space"
+author: datacore-one
+license: MIT
+repository: https://github.com/datacore-one/datacore-roadmap
+
+dependencies:
+  - core@>=1.0.0
+
+optional:
+  - gtd
+  - nightshift
+  - ventures
+
+provides:
+  commands:
+    - name: roadmap-review
+      description: Review roadmap health, intent coverage, drift, and near-horizon blockers
+    - name: sprint-plan
+      description: Plan, validate, and sync a sprint against the roadmap and agent queue
+    - name: intent-check
+      description: Inspect the intent graph, task placement, frontier gaps, and high-leverage nodes
+    - name: today-hook
+      description: Hook into /today briefing — surface active sprints, roadmap blockers, and drift alerts
+
+  tools:
+    - name: roadmap_summary
+      description: Summarize a space's roadmap (north star, goals, milestones, horizon/status/track counts, blockers, optional markdown view)
+      handler: tools/index.js
+    - name: roadmap_validate
+      description: Validate a space's roadmap.yaml against org/intents.org, with optional field query and intent coverage
+      handler: tools/index.js
+    - name: roadmap_drift
+      description: Reconcile roadmap.yaml claims against org tasks, stale notes, stray roadmaps, and optionally GitHub issues
+      handler: tools/index.js
+    - name: intent_graph
+      description: Inspect a space's intent graph hierarchy, frontier gaps, high-leverage nodes, and optional task placement
+      handler: tools/index.js
+    - name: sprint_status
+      description: Discover sprints, classify running vs expired, validate against sprint schema, and run health checks
+      handler: tools/index.js
+    - name: sprint_sync
+      description: Dry-run or explicitly apply sprint projection into the space's org task pool and nightshift queue
+      handler: tools/index.js
+    - name: canvas_list
+      description: Discover project canvases (CANVAS.md), sprint canvases (sprints/*/canvas.md), and org/projects.org outcomes
+      handler: tools/index.js
+
+requires:
+  env_vars:
+    required: []
+    optional: []
+
+context:
+  priority: on_match
+
+engrams:
+  namespace: roadmap
+  scopes: [roadmap, sprints, intents, canvas]
+
+hooks:
+  today: "commands/today-hook.md"
+
+recall:
+  # DIP-0029 — module-level engram scope; composes with command-level recall:.
+  scopes:
+    - module:roadmap
+  tags:
+    - roadmap
+    - sprints
+    - intents

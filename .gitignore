@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+CLAUDE.md
+CLAUDE.local.md
+CLAUDE.space.md
+*.local.md
+*.space.md
+*.local.yaml
