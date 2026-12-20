@@ -179,6 +179,11 @@ def validate(roadmap: dict, intent_ids: set) -> list:
                           f"an agent cannot finish work that waits on a person")
 
         dw = item.get("done_when")
+        if item.get('status') == 'done':
+            if not dw:
+                errors.append(f'{ref}: done item requires done_when evidence and verify')
+            if item.get('shipped') is None:
+                errors.append(f'{ref}: done item requires an explicit shipped outcome')
         if dw is not None:
             if not isinstance(dw, dict):
                 errors.append(f"{ref}: done_when must be a mapping")
@@ -314,6 +319,7 @@ def report_orphans(roadmap):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--all', type=Path, help='validate every installed space roadmap under this root')
     ap.add_argument("--space", default=SPACE,
                     help="space holding roadmap.yaml and org/intents.org: a "
                          "directory under the Data root, or an absolute path")
@@ -324,6 +330,21 @@ def main():
     ap.add_argument("--orphans", action="store_true",
                     help="PLUR org tasks with no roadmap item, clustered by theme")
     args = ap.parse_args()
+
+    if args.all:
+        files = sorted(args.all.glob('[0-9]*-*/roadmap.yaml'))
+        errors = []
+        for path in files:
+            try:
+                doc = yaml.safe_load(path.read_text())
+                errors += [f'{path.parent.name}: {e}' for e in validate(doc, load_intent_ids(path.parent / 'org/intents.org')) if not e.startswith('NOTE')]
+            except Exception as exc:
+                errors.append(f'{path.parent.name}: not verified ({type(exc).__name__})')
+        for error in errors:
+            print(error)
+        rc = 1 if errors else 0 if files else 3
+        print(f'{"OK" if rc == 0 else "FAIL" if rc == 1 else "NOT CHECKED"} {len(files)} roadmaps')
+        return rc
 
     configure(args.space)
     roadmap = yaml.safe_load(Path(args.file or DEFAULT_ROADMAP).read_text())

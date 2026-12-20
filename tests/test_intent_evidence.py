@@ -9,7 +9,7 @@ import intent_outline
 import intent_review
 from intent_merge import completed, decision_records, merge
 from intent_sources import IntentInputError
-from .test_intent_input_integrity import node, space, write
+from test_intent_input_integrity import node, space, write
 
 
 def test_partial_input_failure_cannot_replace_a_valid_review(tmp_path, monkeypatch):
