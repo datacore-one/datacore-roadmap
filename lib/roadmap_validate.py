@@ -19,8 +19,8 @@ Usage:
 import sys as _dc_sys; from pathlib import Path as _dc_Path
 for _dc_p in _dc_Path(__file__).resolve().parents:
     if (_dc_p / '.datacore' / 'lib').is_dir():
-        _dc_lib = str(_dc_p / '.datacore' / 'lib')
-        if _dc_lib not in _dc_sys.path: _dc_sys.path.append(_dc_lib)
+        for _dc_d in [_dc_p / '.datacore' / 'lib', *sorted((_dc_p / '.datacore' / 'modules').glob('*/lib'))]:
+            if _dc_d.is_dir() and str(_dc_d) not in _dc_sys.path: _dc_sys.path.append(str(_dc_d))
         break
 
 import argparse
@@ -34,7 +34,10 @@ try:
 except ImportError:
     sys.exit("pyyaml required: pip install pyyaml")
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = next(
+    (p for p in Path(__file__).resolve().parents if (p / ".datacore" / "lib").is_dir()),
+    Path(__file__).resolve().parents[2],
+)
 
 # One roadmap per space, one set of tools. Every path below derives from the
 # selected space, so a second roadmap can never validate against the first
