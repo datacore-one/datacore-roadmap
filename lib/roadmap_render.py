@@ -34,7 +34,7 @@ try:
 except ImportError:
     sys.exit("pyyaml required: pip install pyyaml")
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = next((p for p in Path(__file__).resolve().parents if (p / ".datacore" / "lib").is_dir()), Path(__file__).resolve().parents[2])
 
 # One roadmap per space (see roadmap_validate.configure). --space or ROADMAP_SPACE.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1454,7 +1454,7 @@ def execution_html(r: dict) -> str:
     linked = total = 0
     for f in ("next_actions.org", "someday.org", "inbox.org"):
         x = subprocess.run(
-            ["python3", str(REPO / ".datacore/lib/org_workspace_adapter.py"),
+            ["python3", str(REPO / ".datacore/modules/gtd/lib/org_workspace_adapter.py" if (REPO / ".datacore/modules/gtd/lib/org_workspace_adapter.py").is_file() else REPO / ".datacore/lib/org_workspace_adapter.py"),
              "list", "--file", str(SPACE_ROOT / "org" / f),
              "--states", "NEXT,TODO,WAITING,REVIEW"],
             capture_output=True, text=True, cwd=REPO)

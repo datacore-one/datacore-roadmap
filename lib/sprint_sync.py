@@ -56,7 +56,7 @@ from pathlib import Path
 
 import yaml
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = next((p for p in Path(__file__).resolve().parents if (p / ".datacore" / "lib").is_dir()), Path(__file__).resolve().parents[2])
 
 # A claimer that is an agent. Everything else is a person, and a person's item
 # is NOT projected into the agent queue however well specified it is. Which

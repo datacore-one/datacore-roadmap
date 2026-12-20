@@ -43,7 +43,7 @@ from typing import Callable
 
 import yaml
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = next((p for p in Path(__file__).resolve().parents if (p / ".datacore" / "lib").is_dir()), Path(__file__).resolve().parents[2])
 
 # The branch sprint work is merged into, in order of preference. `main` is the
 # released record in repos that have a `development` line (enterprise), so

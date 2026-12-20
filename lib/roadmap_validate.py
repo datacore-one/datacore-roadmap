@@ -282,7 +282,7 @@ def report_orphans(roadmap):
         path = REPO / f
         if not path.exists():
             continue
-        r = subprocess.run(["python3", str(REPO / ".datacore/lib/org_workspace_adapter.py"),
+        r = subprocess.run(["python3", str(REPO / ".datacore/modules/gtd/lib/org_workspace_adapter.py" if (REPO / ".datacore/modules/gtd/lib/org_workspace_adapter.py").is_file() else REPO / ".datacore/lib/org_workspace_adapter.py"),
                             "list", "--file", str(path), "--states", "NEXT,TODO,WAITING,REVIEW"],
                            capture_output=True, text=True, cwd=REPO)
         if r.returncode:

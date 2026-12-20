@@ -51,7 +51,7 @@ _DEFAULT_CORE_LIB = _DATACORE_DIR / "lib"
 CORE_LIB = Path(os.environ.get("DATACORE_LIB") or _DEFAULT_CORE_LIB).resolve()
 REPO = Path(os.environ.get("DATACORE_ROOT") or _DATACORE_DIR.parent).resolve()
 
-for _p in (str(_MODULE_LIB), str(CORE_LIB)):
+for _p in (str(_MODULE_LIB), str(CORE_LIB), str(_DATACORE_DIR / "modules" / "gtd" / "lib")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 

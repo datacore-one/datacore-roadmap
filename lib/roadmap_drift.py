@@ -39,8 +39,8 @@ from pathlib import Path
 
 import yaml
 
-REPO = Path(__file__).resolve().parents[2]
-ADAPTER = REPO / ".datacore/lib/org_workspace_adapter.py"
+REPO = next((p for p in Path(__file__).resolve().parents if (p / ".datacore" / "lib").is_dir()), Path(__file__).resolve().parents[2])
+ADAPTER = REPO / ".datacore/modules/gtd/lib/org_workspace_adapter.py" if (REPO / ".datacore/modules/gtd/lib/org_workspace_adapter.py").is_file() else REPO / ".datacore/lib/org_workspace_adapter.py"
 
 # One roadmap per space (see roadmap_validate.configure). --space or ROADMAP_SPACE.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
