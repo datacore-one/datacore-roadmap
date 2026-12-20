@@ -5,6 +5,9 @@ for _dc_p in _dc_Path(__file__).resolve().parents:
     if (_dc_p / '.datacore' / 'lib').is_dir():
         _dc_lib = str(_dc_p / '.datacore' / 'lib')
         if _dc_lib not in _dc_sys.path: _dc_sys.path.append(_dc_lib)
+        _dc_dev = str(_dc_p / '.datacore' / 'modules' / 'dev' / 'lib')
+        if (_dc_p / '.datacore' / 'modules' / 'dev' / 'lib').is_dir() and _dc_dev not in _dc_sys.path:
+            _dc_sys.path.append(_dc_dev)
         break
 from pathlib import Path
 import stat
